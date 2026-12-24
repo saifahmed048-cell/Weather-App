@@ -3,7 +3,7 @@
 ## Struggled
 
 - Matching weather icons and background image to the weather type and to the time of day (day or night).
-- Starting the hourly forecast from the current time.
+- Starting hourly forecast from the current time.
 
 ## Learned
 
