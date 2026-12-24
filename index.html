@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <script type="module" src="script.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <svg class="spinner hidden" width="30" height="30" fill="#ff9e44" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <style>
+                .spinner_OSmW {
+                    transform-origin: center;
+                    animation: spinner_T6mA .75s step-end infinite
+                }
+
+                @keyframes spinner_T6mA {
+                    8.3% {
+                        transform: rotate(30deg)
+                    }
+
+                    16.6% {
+                        transform: rotate(60deg)
+                    }
+
+                    25% {
+                        transform: rotate(90deg)
+                    }
+
+                    33.3% {
+                        transform: rotate(120deg)
+                    }
+
+                    41.6% {
+                        transform: rotate(150deg)
+                    }
+
+                    50% {
+                        transform: rotate(180deg)
+                    }
+
+                    58.3% {
+                        transform: rotate(210deg)
+                    }
+
+                    66.6% {
+                        transform: rotate(240deg)
+                    }
+
+                    75% {
+                        transform: rotate(270deg)
+                    }
+
+                    83.3% {
+                        transform: rotate(300deg)
+                    }
+
+                    91.6% {
+                        transform: rotate(330deg)
+                    }
+
+                    100% {
+                        transform: rotate(360deg)
+                    }
+                }
+            </style>
+            <g class="spinner_OSmW">
+                <rect x="11" y="1" width="2" height="5" opacity=".14" />
+                <rect x="11" y="1" width="2" height="5" transform="rotate(30 12 12)" opacity=".29" />
+                <rect x="11" y="1" width="2" height="5" transform="rotate(60 12 12)" opacity=".43" />
+                <rect x="11" y="1" width="2" height="5" transform="rotate(90 12 12)" opacity=".57" />
+                <rect x="11" y="1" width="2" height="5" transform="rotate(120 12 12)" opacity=".71" />
+                <rect x="11" y="1" width="2" height="5" transform="rotate(150 12 12)" opacity=".86" />
+                <rect x="11" y="1" width="2" height="5" transform="rotate(180 12 12)" />
+            </g>
+        </svg>
+
+        <div class="weather-contents">
+            <div class="icons">
+                <img class="search-icon icon hidden" src="assets/searchicon.svg" alt="search-icon">
+                <input class="text-input hidden" name="search" type="text" value="">
+                <img class="gear-icon icon hidden" src="assets/gear.svg" alt="settings-icon">
+                <div class="dropdown hidden">
+                    <button class="btn-unit unit-C">&deg; C</button>
+                    <button class="btn-unit unit-F">&deg; F</button>
+                </div>
+            </div>
+
+            <header class="weather">
+                <!-- <div class="location-info">
+                    <img class="location-icon" src="assests/locationicon.svg" alt="location-icon">
+                    <p>Delhi</p>
+                </div>
+
+                <div class="temperature-info">
+                    <p class="temp-number">26.3<span class="temp-deg"> &deg;<span class="temp-celcius"> C</span></span>
+                    </p>
+                    <img class="cloud-icon" src="assests/cloud.svg" alt="cloud-icon">
+                </div>
+
+                <div class="weather-details">
+                    <div class="feels-like">
+                        <p>Cloudy</p>
+                    </div>
+
+                    <div class="weather-info">
+                        <div class="humidity">
+                            <img class="humidity-svg" src="assests/humidity.svg" alt="">
+                            <p>Humidity: 57%</p>
+                        </div>
+                        <div class="wind-speed">
+                            <img class="wind-speed-svg" src="assests/windy.svg" alt="">
+                            <p>2.6 mts/s</p>
+                        </div>
+                        <div class="temp-high">
+                            <img class="temp-high-svg" src="assests/hightemp.svg" alt="">
+                            <p><span class="hi">HI</span> 26&deg; C</p>
+                        </div>
+                        <div class="temp-low">
+                            <img class="temp-low-svg" src="assests/lowtemp.svg" alt="">
+                            <p><span class="lo">LO</span> 19&deg; C</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border"></div>
+
+                <div class="others-weather-details">
+                    <div class="others sunrise">
+                        <img class="sunrise-svg svg-other" src="assests/sunrise.svg" alt="">
+                        <div>
+                            <p>Sunrise</p>
+                            <p>11.23 pm</p>
+                        </div>
+                    </div>
+                    <div class="others sunset">
+                        <img class="sunset-svg svg-other" src="assests/sunset.svg" alt="">
+                        <div>
+                            <p>Sunset</p>
+                            <p>6.00 am</p>
+                        </div>
+                    </div>
+                    <div class="others uv-index">
+                        <img class="air-pressure-svg svg-other" src="assests/unindex.svg" alt="">
+                        <div>
+                            <p>Air Pressure</p>
+                            <p>1015 Pa</p>
+                        </div>
+                    </div>
+
+                    <div class="others visibility">
+                        <img class="air-pressure-svg svg-other" src="assests/visibility.svg" alt="">
+                        <div>
+                            <p>Air Pressure</p>
+                            <p>1015 Pa</p>
+                        </div>
+                    </div>
+
+                    <div class="others cloudiness">
+                        <img class="air-pressure-svg svg-other" src="assests/cloudiness.svg" alt="">
+                        <div>
+                            <p>Air Pressure</p>
+                            <p>1015 Pa</p>
+                        </div>
+                    </div>
+
+                    <div class="others rain-probability">
+                        <img class="air-pressure-svg svg-other" src="assests/umbrella.svg" alt="">
+                        <div>
+                            <p>Air Pressure</p>
+                            <p>1015 Pa</p>
+                        </div>
+                    </div>
+                </div> -->
+            </header>
+
+            <main class="main">
+                <section class="hourly-forecast">
+                    <p class="next-24h">Next 24 Hour</p>
+                    <div class="hourly-forecast-cards-parent">
+                        <!-- <div class="hourly-forecast-card">
+                        <p class="time">6.30 pm</p>
+                        <img class="temperature-icons" src="assests/wi-cloud.svg" alt="temperature-icons">
+                        <p>26 &deg; C</p>
+                    </div>
+                    <div class="hourly-forecast-card">
+                        <p class="time">6.30 pm</p>
+                        <img class="temperature-icons" src="assests/wi-cloud.svg" alt="temperature-icons">
+                        <p>26 &deg; C</p>
+                    </div>
+                    <div class="hourly-forecast-card">
+                        <p class="time">6.30 pm</p>
+                        <img class="temperature-icons" src="assests/wi-cloud.svg" alt="temperature-icons">
+                        <p>26 &deg; C</p>
+                    </div>
+                    <div class="hourly-forecast-card">
+                        <p class="time">6.30 pm</p>
+                        <img class="temperature-icons" src="assests/wi-cloud.svg" alt="temperature-icons">
+                        <p>26 &deg; C</p>
+                    </div>
+                    <div class="hourly-forecast-card">
+                        <p class="time">6.30 pm</p>
+                        <img class="temperature-icons" src="assests/wi-cloud.svg" alt="temperature-icons">
+                        <p>26 &deg; C</p>
+                    </div> -->
+                    </div>
+                </section>
+
+                <section class="weekly-forecast">
+                    <p class="days7-forecast">7 Days Forecast</p>
+                    <div class="weekly-forecast-cards-parent">
+                        <!-- <div class="weekly-forecast-card">
+                        <p>Mon</p>
+                        <img class="cloud-icon" src="assests/wi-cloud.svg" alt="cloud-pic">
+                        <p>26&deg; C</p>
+                        <p>19&deg; C</p>
+                    </div>
+                    <div class="weekly-forecast-card">
+                        <p>Tue</p>
+                        <img class="cloud-icon" src="assests/wi-cloud.svg" alt="cloud-pic">
+                        <p>26&deg; C</p>
+                        <p>19&deg; C</p>
+                    </div>
+                    <div class="weekly-forecast-card">
+                        <p>Wed</p>
+                        <img class="cloud-icon" src="assests/wi-cloud.svg" alt="cloud-pic">
+                        <p>26&deg; C</p>
+                        <p>19&deg; C</p>
+                    </div>
+                    <div class="weekly-forecast-card">
+                        <p>Thu</p>
+                        <img class="cloud-icon" src="assests/wi-cloud.svg" alt="cloud-pic">
+                        <p>26&deg; C</p>
+                        <p>19&deg; C</p>
+                    </div>
+                    <div class="weekly-forecast-card">
+                        <p>Fri</p>
+                        <img class="cloud-icon" src="assests/wi-cloud.svg" alt="cloud-pic">
+                        <p>26&deg; C</p>
+                        <p>19&deg; C</p>
+                    </div>
+                    <div class="weekly-forecast-card">
+                        <p>Sat</p>
+                        <img class="cloud-icon" src="assests/wi-cloud.svg" alt="cloud-pic">
+                        <p>26&deg; C</p>
+                        <p>19&deg; C</p>
+                    </div>
+                    <div class="weekly-forecast-card">
+                        <p>Sun</p>
+                        <img class="cloud-icon" src="assests/wi-cloud.svg" alt="cloud-pic">
+                        <p>26&deg; C</p>
+                        <p>19&deg; C</p>
+                    </div> -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

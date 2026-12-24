@@ -1,0 +1,347 @@
+:root {
+    --font-color: white;
+    --font-color-light-grey: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #426477;
+
+    font-family: "Poppins", sans-serif;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 120rem;
+    min-height: min(80vh, 80rem);
+
+
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.20)),
+        url(assets/.jpg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    padding-inline: 5.5rem;
+    position: relative;
+    border-radius: 4px;
+}
+
+
+/* .icons {
+    position: relative;
+} */
+
+.search-icon {
+    height: 2.2rem;
+    position: absolute;
+    top: 1rem;
+    right: 10rem;
+    cursor: pointer;
+}
+
+.text-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    border-bottom: 1px solid rgba(86, 86, 86, 0.5);
+
+    position: absolute;
+    top: 1.2rem;
+    right: 10rem;
+
+    color: white;
+}
+
+.gear-icon {
+    height: 1.8rem;
+    position: absolute;
+    top: 1.3rem;
+    right: 5rem;
+    cursor: pointer;
+}
+
+.dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+
+    position: absolute;
+    top: 4rem;
+    right: 5rem;
+}
+
+.btn-unit {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.4);
+    color: #f1f1f1;
+    padding: 0.5rem;
+
+    border-radius: 10%;
+}
+
+
+/* Header */
+
+.weather {
+    margin-top: clamp(5rem, 6vh, 7rem);
+}
+
+.location-info {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.location-info p {
+    font-size: 1.4rem;
+    color: var(--font-color);
+}
+
+.location-icon {
+    height: 2rem;
+    width: 2rem;
+}
+
+
+
+
+.temperature-info {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+}
+
+.temp-number {
+    font-size: 8rem;
+    color: var(--font-color);
+}
+
+.temp-deg {
+    vertical-align: 2.5rem;
+    font-size: 3rem;
+    color: var(--font-color-light-grey);
+}
+
+.temp-celcius {
+    vertical-align: -1rem;
+    font-size: 3rem;
+    color: var(--font-color-light-grey);
+}
+
+.big-cloud-icon {
+    height: 7rem;
+    width: 7rem;
+}
+
+.temperature-icons {
+    height: 2rem;
+    width: 2rem;
+    margin-block: 0.5rem;
+}
+
+
+
+
+.weather-details {
+    display: flex;
+    justify-content: space-between;
+}
+
+.feels-like p {
+    font-size: 1.4rem;
+    color: var(--font-color);
+}
+
+.weather-info {
+    display: flex;
+    gap: 3rem;
+}
+
+.humidity,
+.wind-speed,
+.temp-high,
+.temp-low {
+    display: flex;
+    align-items: center;
+}
+
+.humidity p,
+.wind-speed p,
+.temp-high p,
+.temp-low p {
+    font-size: 1.4rem;
+    color: var(--font-color);
+}
+
+.humidity-svg {
+    height: 2rem;
+    /* width: 4rem; */
+}
+
+.wind-speed-svg {
+    height: 3rem;
+}
+
+.temp-high-svg,
+.temp-low-svg {
+    height: 2rem;
+}
+
+.hi,
+.lo {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #e8e8e8;
+    margin-inline: 0.5rem;
+}
+
+.border {
+    margin-block: 2rem;
+    border-top: 1px solid rgb(197, 193, 193);
+    opacity: 0.2;
+}
+
+
+
+
+.others-weather-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+
+.others {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.others p {
+    font-size: 1.2rem;
+}
+
+.svg-other {
+    height: 4rem;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 0.5rem;
+
+    border-radius: 50%;
+}
+
+
+
+/* Main */
+
+
+/* Hourly forecast */
+
+.hourly-forecast {
+    margin-top: 4rem;
+}
+
+.next-24h {
+    font-size: 1.6rem;
+    color: var(--font-color-light-grey);
+    margin-bottom: 1rem;
+}
+
+.hourly-forecast-cards-parent {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 0.7rem;
+}
+
+.hourly-forecast-card {
+    text-align: center;
+    border-radius: 4px;
+    padding: 1rem 0;
+    backdrop-filter: blur(8px);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.18);
+    color: white;
+}
+
+
+
+
+/* Weekly forecast */
+
+.weekly-forecast-cards-parent {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.7rem;
+}
+
+.days7-forecast {
+    font-size: 1.6rem;
+    color: var(--font-color-light-grey);
+    margin-bottom: 1rem;
+}
+
+.weekly-forecast {
+    margin-block: 2rem;
+}
+
+.weekly-forecast-card {
+    text-align: center;
+    border-radius: 4px;
+    padding: 1rem 0;
+    backdrop-filter: blur(8px);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.18);
+    color: white;
+}
+
+.temp-num {
+    margin-block: 0.3rem;
+}
+
+
+
+
+
+
+.hidden {
+    display: none;
+}
+
+.cloud-icon {
+    height: 2rem;
+    width: 2rem;
+}
+
+.spinner {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.error-message {
+    font-size: 1.6rem;
+    color: #ff9e44;
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    word-spacing: 2px;
+}
